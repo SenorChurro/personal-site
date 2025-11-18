@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Terminal, Code2, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { Button } from './ui/button';
 
 export function Hero() {
