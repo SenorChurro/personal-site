@@ -50,7 +50,10 @@ export function Hero() {
         <div className="max-w-5xl mx-auto">
           <div className="space-y-6">
             <div className="min-h-[60px]">
-              <h2 className="text-cyan-400 font-mono">
+              <h1 className="text-cyan-400 font-bold mb-4 leading-tight text-hero-h1">
+                Brian Parker
+              </h1>
+              <h2 className="text-cyan-400 font-mono text-hero-h2">
                 {text}
                 {showCursor && <span className="text-cyan-400">|</span>}
               </h2>
