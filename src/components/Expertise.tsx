@@ -1,60 +1,16 @@
 import { Gamepad2, Globe, Users } from 'lucide-react';
+import { useLanguage } from '../i18n/useLanguage';
+
+// Icons are positional: one per expertise area, in the same order as the content arrays.
+const areaIcons = [Gamepad2, Globe, Users];
 
 export function Expertise() {
-  const expertiseAreas = [
-    {
-      title: 'Game Engineering & XR Systems',
-      icon: Gamepad2,
-      description:
-        'Engineering gameplay systems, VR/XR interactions, and cross-platform experiences across mobile, console, and headset devices.',
-      skills: [
-        'Unity (VR, Mobile, Console)',
-        'C# / C++ Gameplay Engineering',
-        'XR Interaction & Spatial Design',
-        'Multiplayer & Crossplay Systems',
-        'Profiling & Performance Optimization (Quest/Mobile)',
-        'Platform Ports (PlayStation, Xbox, Nintendo Switch)',
-        'Backend-Integrated Game Features (Nakama, PlayFab, Firebase)',
-        'Live Ops, Content Pipelines & Build Automation'
-      ],
-    },
-    {
-      title: 'Mobile & Full-Stack Product Development',
-      icon: Globe,
-      description:
-        'Building production-ready applications with modern web/mobile frameworks and scalable backend architectures.',
-      skills: [
-        'React Native & Expo',
-        'React / Next.js / TypeScript',
-        'Node.js, REST APIs Development & Integration',
-        'MongoDB, MySQL, PostgreSQL',
-        'Cloud Platforms: AWS, GCP, Azure',
-        'CI/CD: CircleCI, Jenkins, TeamCity',
-        'Monitoring & Observability (Sentry.io, Posthog, Amplitude)',
-        'System Design & End-to-End Architecture'
-      ],
-    },
-    {
-      title: 'Technical Leadership & Delivery',
-      icon: Users,
-      description:
-        'Leading engineers, improving team velocity, and driving technical direction for live games and high-impact products.',
-      skills: [
-        'Team Leadership & Mentorship',
-        'Agile Practices & Sprint Structuring',
-        'Technical Roadmapping & Prioritization',
-        'Cross-Functional Collaboration (Design/QA/Publishing)',
-        'Release Management & CI/CD Governance',
-        'Engineering Standards & Code Review Culture',
-        'Remote & Global Team Coordination (US/Europe/Asia)',
-        'Technical Documentation & Knowledge Transfer'
-      ],
-    },
-  ];
+  const { t } = useLanguage();
+
   return (
     <div className="grid md:grid-cols-3 gap-8">
-      {expertiseAreas.map((area, index) => {
-        const Icon = area.icon;
+      {t.expertise.map((area, index) => {
+        const Icon = areaIcons[index] ?? Gamepad2;
         return (
           <div
             key={index}

@@ -7,8 +7,40 @@ import { Expertise } from './components/Expertise';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { email_address, linkedin_url, github_url } from './socials';
+import { useLanguage } from './i18n/useLanguage';
+import type { Language } from './i18n/types';
+
+function LanguageToggle({ className = '' }: { className?: string }) {
+  const { language, setLanguage } = useLanguage();
+
+  const options: { value: Language; label: string }[] = [
+    { value: 'en', label: 'EN' },
+    { value: 'ja', label: '日本語' },
+  ];
+
+  return (
+    <div className={`flex items-center gap-1 font-mono ${className}`}>
+      {options.map((option, index) => (
+        <span key={option.value} className="flex items-center gap-1">
+          {index > 0 && <span className="text-slate-600">/</span>}
+          <button
+            onClick={() => setLanguage(option.value)}
+            className={`transition-colors ${language === option.value
+              ? 'text-cyan-400'
+              : 'text-slate-400 hover:text-cyan-300'
+              }`}
+            aria-label={option.value === 'en' ? 'Switch to English' : '日本語に切り替える'}
+          >
+            {option.label}
+          </button>
+        </span>
+      ))}
+    </div>
+  );
+}
 
 export default function App() {
+  const { t } = useLanguage();
   const [activeSection, setActiveSection] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -60,11 +92,11 @@ export default function App() {
   };
 
   const navItems = [
-    { id: 'home', label: 'Home' },
-    { id: 'about', label: 'About' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'expertise', label: 'Expertise' },
-    { id: 'contact', label: 'Contact' },
+    { id: 'home', label: t.nav.home },
+    { id: 'about', label: t.nav.about },
+    { id: 'experience', label: t.nav.experience },
+    { id: 'expertise', label: t.nav.expertise },
+    { id: 'contact', label: t.nav.contact },
   ];
 
   return (
@@ -109,6 +141,7 @@ export default function App() {
 
             {/* Social Links - Desktop */}
             <div className="hidden md:flex items-center gap-4">
+              <LanguageToggle className="mr-2" />
               <a
                 href={github_url}
                 target="_blank"
@@ -162,6 +195,7 @@ export default function App() {
                 </button>
               ))}
               <div className="flex items-center gap-6 pt-4 border-t border-slate-800">
+                <LanguageToggle />
                 <a
                   href={github_url}
                   target="_blank"
@@ -205,7 +239,7 @@ export default function App() {
               <div className="mb-16">
                 <div className="flex items-center gap-4 mb-4">
                   <span className="text-cyan-400 font-mono">01.</span>
-                  <h2 className="text-white">About Me</h2>
+                  <h2 className="text-white">{t.sections.about}</h2>
                   <div className="h-px bg-cyan-500/30 flex-1 max-w-xs"></div>
                 </div>
               </div>
@@ -220,7 +254,7 @@ export default function App() {
               <div className="mb-16">
                 <div className="flex items-center gap-4 mb-4">
                   <span className="text-cyan-400 font-mono">02.</span>
-                  <h2 className="text-white">Experience</h2>
+                  <h2 className="text-white">{t.sections.experience}</h2>
                   <div className="h-px bg-cyan-500/30 flex-1 max-w-xs"></div>
                 </div>
               </div>
@@ -235,7 +269,7 @@ export default function App() {
               <div className="mb-16">
                 <div className="flex items-center gap-4 mb-4">
                   <span className="text-cyan-400 font-mono">03.</span>
-                  <h2 className="text-white">Expertise</h2>
+                  <h2 className="text-white">{t.sections.expertise}</h2>
                   <div className="h-px bg-cyan-500/30 flex-1 max-w-xs"></div>
                 </div>
               </div>
@@ -250,7 +284,7 @@ export default function App() {
               <div className="mb-16">
                 <div className="flex items-center gap-4 mb-4">
                   <span className="text-cyan-400 font-mono">04.</span>
-                  <h2 className="text-white">Get In Touch</h2>
+                  <h2 className="text-white">{t.sections.contact}</h2>
                   <div className="h-px bg-cyan-500/30 flex-1 max-w-xs"></div>
                 </div>
               </div>

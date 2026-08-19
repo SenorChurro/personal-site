@@ -1,33 +1,28 @@
 import { Mail, MapPin, Terminal } from 'lucide-react';
+import { useLanguage } from '../i18n/useLanguage';
 
 export function Contact() {
+  const { t } = useLanguage();
 
   return (
     <div className="max-w-xl">
       <div className="mb-8">
         <p className="text-slate-400 leading-relaxed mb-6">
-          I'm always interested in discussing new projects, leadership opportunities,
-          or collaborations in game development and web engineering.
+          {t.contact.intro}
         </p>
 
         <div className="inline-block border border-cyan-500/30 rounded-lg p-4 bg-slate-900/30 font-mono mb-6">
           <div className="flex items-center gap-2 text-cyan-400 mb-2">
             <Terminal size={16} />
-            <span className="text-slate-500">Currently available for:</span>
+            <span className="text-slate-500">{t.contact.availableFor}</span>
           </div>
           <div className="space-y-1 text-slate-300 ml-6">
-            <div className="flex items-start gap-2">
-              <span className="text-emerald-400">✓</span>
-              <span>Technical leadership roles</span>
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="text-emerald-400">✓</span>
-              <span>Consulting & architecture review</span>
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="text-emerald-400">✓</span>
-              <span>Speaking engagements</span>
-            </div>
+            {t.contact.availability.map((item, index) => (
+              <div key={index} className="flex items-start gap-2">
+                <span className="text-emerald-400">✓</span>
+                <span>{item}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -38,7 +33,7 @@ export function Contact() {
             <Mail className="text-cyan-400" size={20} />
           </div>
           <div>
-            <p className="text-slate-500 mb-1">Email</p>
+            <p className="text-slate-500 mb-1">{t.contact.emailLabel}</p>
             <a
               href="mailto:brian.parker@sturdygoggles.com"
               className="text-white hover:text-cyan-400 transition-colors"
@@ -53,8 +48,8 @@ export function Contact() {
             <MapPin className="text-cyan-400" size={20} />
           </div>
           <div>
-            <p className="text-slate-500 mb-1">Location</p>
-            <p className="text-white">Orange County, CA / Remote</p>
+            <p className="text-slate-500 mb-1">{t.contact.locationLabel}</p>
+            <p className="text-white">{t.contact.location}</p>
           </div>
         </div>
       </div>

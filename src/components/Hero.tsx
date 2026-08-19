@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Button } from './ui/button';
+import { useLanguage } from '../i18n/useLanguage';
 
 export function Hero() {
+  const { t } = useLanguage();
   const [text, setText] = useState('');
   const [showCursor, setShowCursor] = useState(true);
-  const fullText = 'Technical Leader. Game & Web Developer. Salsa Dancer.';
+  const fullText = t.hero.tagline;
 
   useEffect(() => {
     let index = 0;
+    setText('');
     const timer = setInterval(() => {
       if (index <= fullText.length) {
         setText(fullText.substring(0, index));
@@ -26,7 +29,7 @@ export function Hero() {
       clearInterval(timer);
       clearInterval(cursorTimer);
     };
-  }, []);
+  }, [fullText]);
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -60,9 +63,7 @@ export function Hero() {
             </div>
 
             <p className="text-slate-400 max-w-2xl leading-relaxed">
-              Leading teams and building digital experiences. I believe that all modern games require web services support.
-              I architect scalable solutions, mentor developers, and find solutions to complicated problems.
-              I'm also a salsa dancer, and I am a bit of a nerd.
+              {t.hero.intro}
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-6">
@@ -70,7 +71,7 @@ export function Hero() {
                 onClick={() => scrollToSection('contact')}
                 className="bg-cyan-500 hover:bg-cyan-600 text-black border-2 border-cyan-400 shadow-lg shadow-cyan-500/50"
               >
-                Get In Touch
+                {t.hero.cta}
               </Button>
 
             </div>
@@ -79,15 +80,15 @@ export function Hero() {
             <div className="grid grid-cols-3 gap-8 pt-12 border-t border-cyan-500/20 max-w-2xl">
               <div>
                 <div className="text-cyan-400 mb-1">14+</div>
-                <div className="text-slate-500 font-mono">Years Experience</div>
+                <div className="text-slate-500 font-mono">{t.hero.stats.years}</div>
               </div>
               <div>
                 <div className="text-cyan-400 mb-1">12+</div>
-                <div className="text-slate-500 font-mono">Projects Shipped</div>
+                <div className="text-slate-500 font-mono">{t.hero.stats.projects}</div>
               </div>
               <div>
                 <div className="text-cyan-400 mb-1">25+</div>
-                <div className="text-slate-500 font-mono">Cross-Functional Team Members Led</div>
+                <div className="text-slate-500 font-mono">{t.hero.stats.teamMembers}</div>
               </div>
             </div>
           </div>

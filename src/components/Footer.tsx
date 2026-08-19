@@ -1,7 +1,9 @@
 import { Github, Linkedin, Mail, Terminal } from 'lucide-react';
 import { github_url, linkedin_url, email_address } from '../socials';
+import { useLanguage } from '../i18n/useLanguage';
 
 export function Footer() {
+  const { t } = useLanguage();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -17,7 +19,7 @@ export function Footer() {
                 <span className="font-mono">./portfolio</span>
               </div>
               <p className="text-slate-500 font-mono">
-                © {currentYear} · Built with React & Tailwind
+                © {currentYear} · {t.footer.builtWith}
               </p>
             </div>
 
