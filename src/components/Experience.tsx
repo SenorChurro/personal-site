@@ -13,6 +13,32 @@ interface ExperienceItem {
 export function Experience() {
   const experiences: ExperienceItem[] = [
     {
+      company: 'Nerd Ninjas',
+      role: 'Senior Game Developer',
+      duration: 'Mar 2026 – Present',
+      location: 'Remote',
+      description:
+        'Game developer focused on AI-driven development for projects under NDA. Building AI-assisted engineering workflows, team processes, CI/CD pipelines, and XR experiences.',
+      achievements: [
+        // AI-Driven Development
+        'Developing AI-driven development workflows that integrate agentic tooling into day-to-day engineering, accelerating iteration and code quality.',
+
+        // Team Workflows
+        'Designing team workflows and collaboration processes that keep distributed contributors aligned across disciplines.',
+
+        // CI/CD
+        'Building CI/CD workflows for automated builds, testing, and deployment across project targets.',
+
+        // XR Development
+        'Developing XR features and systems for unannounced projects under NDA.'
+      ],
+      technologies: [
+        'Unity', 'C#', 'XR',
+        'AI Tooling', 'Agentic Workflows',
+        'CI/CD', 'Team Process Design'
+      ]
+    },
+    {
       company: 'Metatheory.gg',
       role: 'Senior Software Engineer',
       duration: 'Apr 2023 – Jun 2025',
