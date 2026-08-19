@@ -252,5 +252,8 @@ export const ja: Content = {
   },
   footer: {
     builtWith: 'React & Tailwind で構築',
+    privacyLabel: 'プライバシー',
+    privacyNotice:
+      '当サイトは個人データを収集せず、Cookie・アクセス解析・第三者トラッカーも使用していません。言語設定はお使いのブラウザにのみ保存されます。ホスティングプロバイダーがセキュリティ目的で IP アドレスを記録する場合があります。ご質問はメールにてお気軽にどうぞ。',
   },
 };

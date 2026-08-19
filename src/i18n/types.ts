@@ -56,5 +56,7 @@ export interface Content {
   };
   footer: {
     builtWith: string;
+    privacyLabel: string;
+    privacyNotice: string;
   };
 }

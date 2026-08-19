@@ -52,7 +52,12 @@ export function Footer() {
             </div>
           </div>
 
-
+          <div className="mt-8 pt-6 border-t border-slate-800/60">
+            <p className="text-slate-600 text-sm leading-relaxed text-center md:text-left max-w-3xl">
+              <span className="text-slate-500 font-mono">{t.footer.privacyLabel}:</span>{' '}
+              {t.footer.privacyNotice}
+            </p>
+          </div>
         </div>
       </div>
     </footer>

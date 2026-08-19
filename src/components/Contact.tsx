@@ -1,4 +1,5 @@
 import { Mail, MapPin, Terminal } from 'lucide-react';
+import { email_address } from '../socials';
 import { useLanguage } from '../i18n/useLanguage';
 
 export function Contact() {
@@ -35,10 +36,10 @@ export function Contact() {
           <div>
             <p className="text-slate-500 mb-1">{t.contact.emailLabel}</p>
             <a
-              href="mailto:brian.parker@sturdygoggles.com"
+              href={`mailto:${email_address}`}
               className="text-white hover:text-cyan-400 transition-colors"
             >
-              brian.parker@sturdygoggles.com
+              {email_address}
             </a>
           </div>
         </div>

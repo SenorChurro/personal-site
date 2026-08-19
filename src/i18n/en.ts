@@ -307,5 +307,8 @@ export const en: Content = {
   },
   footer: {
     builtWith: 'Built with React & Tailwind',
+    privacyLabel: 'Privacy',
+    privacyNotice:
+      'This site collects no personal data and uses no cookies, analytics, or third-party trackers. Your language preference is saved in your browser only, and the hosting provider may log IP addresses for security. Questions? Just email me.',
   },
 };
